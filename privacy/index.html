@@ -24,8 +24,8 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 <h2>What we collect when you use Bolo Cloud</h2>
 <ul>
 <li><strong>Voice recordings and the resulting text:</strong> sent over HTTPS to Bolo Cloud and passed to speech and language providers that work for us (OpenAI, OpenRouter including Mistral Voxtral, Google Gemini, and ChatGPT and Gemini accounts operated by Bolo) only to produce your text. Recordings are normally held in memory only for the request. A result may be cached for up to 10 minutes so that a retry does not count twice. When we troubleshoot a problem on a specific device, recordings and text from that device may be kept for up to 72 hours and are then deleted.</li>
-<li><strong>Device identifier:</strong> a one-way hashed identifier for your device and a random install id, used to give each device its free daily quota and to prevent abuse. We do not store your IP address.</li>
-<li><strong>Usage counts:</strong> seconds and number of dictations per day, and per-language counts without any identifier.</li>
+<li><strong>Device identifier:</strong> a one-way hashed identifier for your device and a random install id, used to give each device its free daily quota and to prevent abuse. A device record is deleted automatically after 180 days without use. We do not store your IP address.</li>
+<li><strong>Usage counts:</strong> seconds and number of dictations per day, and per-language counts without any identifier. Usage counts are deleted automatically after 90 days.</li>
 <li><strong>Diagnostics:</strong> timings, network type, error codes and app version, kept for 14 days, to keep Bolo fast and reliable. They never contain your dictated words.</li>
 <li><strong>Setup steps</strong> (from version 1.0.55): which setup steps were completed, with a random per-install id, kept for 14 days, to improve setup.</li>
 </ul>
@@ -40,7 +40,7 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 <p>All transfers use encryption in transit (HTTPS/TLS).</p>
 
 <h2>Deleting your data</h2>
-<p>Email us at the address below and we will delete, on request, the records linked to your device (quota, usage and identifier records). Diagnostics and setup-step records are deleted automatically after 14 days.</p>
+<p>Email us at the address below and we will delete, on request, the records linked to your device (quota, usage and identifier records). Usage counts are deleted automatically after 90 days, device records after 180 days without use, and diagnostics and setup-step records after 14 days.</p>
 
 <h2>Children</h2>
 <p>Bolo is not directed at children under 13.</p>
