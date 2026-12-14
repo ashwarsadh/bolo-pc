@@ -16,7 +16,7 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 <body>
 <main>
 <h1>Bolo – AI Voice Keyboard: Privacy Policy</h1>
-<p class="muted">Last updated: 15 December 2026</p>
+<p class="muted">Last updated: 15 December 2026 (Bolo for PC 7.4.29)</p>
 
 <h2>What Bolo does</h2>
 <p>Bolo records your voice only when you tap the mic, turns it into text and puts the text into the field you are typing in. You can transcribe offline on the phone, through Bolo Cloud (the default, no key needed), with your own OpenAI, Google Gemini or OpenRouter key, or on your own paired PC.</p>
@@ -30,7 +30,7 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 <li><strong>Setup steps</strong> (from version 1.0.55): which setup steps were completed, with a random per-install id, kept for 14 days, to improve setup.</li>
 </ul>
 
-<h2>Bolo for PC (Windows companion, version 7.4)</h2>
+<h2>Bolo for PC (Windows companion, version 7.4.29)</h2>
 <p>Bolo for PC is a small Windows program that receives text from your paired phone and types it at your cursor. This section describes exactly what it does. It is separate from the Bolo Cloud data above, and Bolo Cloud never receives what the PC program receives or sends.</p>
 <h3>Two ways your phone reaches your PC</h3>
 <ul>
@@ -39,7 +39,7 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 </ul>
 <p>On either route, a phone must first pair with your PC using a PIN or QR code shown on your PC before it can send text or receive clipboard items. Someone who only knows the public address cannot type on your PC or read your clipboard without pairing.</p>
 <h3>Dictated text</h3>
-<p>Text you dictate on the phone is sent to your PC over the route above and typed into the window that has focus. The PC program does not save dictated text to disk, does not keep a history of it, and does not send it to Bolo servers. (The phone may send your voice to Bolo Cloud for transcription as described above; that is a separate step on the phone.) To type, Bolo for PC briefly places the text on the Windows clipboard and then restores what was there before.</p>
+<p>Text you dictate on the phone is sent to your PC over the route above and typed into the window that has focus. The PC program does not save dictated text to disk, does not keep a history of it, and does not send it to Bolo servers. (The phone may send your voice to Bolo Cloud for transcription as described above; that is a separate step on the phone.) Bolo for PC types it with simulated key presses; it does not use the clipboard for this unless you turn on the optional clipboard paste mode in its settings (in that mode it briefly places the text on the clipboard, marked so clipboard managers skip it, and then restores what was there before). Versions 7.4.14 to 7.4.23 pasted through the clipboard by default.</p>
 <h3>Clipboard</h3>
 <p>While at least one paired phone is connected, Bolo for PC listens for Windows clipboard changes (a Windows event, not repeated polling) and sends copied <b>text</b> to every connected paired phone, which shows it in the phone's clipboard list. It also reads the clipboard once when a phone connects and when the phone asks for a refresh. The last 10 items are kept in the program's memory only, never written to disk, and are gone when Bolo for PC exits. When no phone is connected it reads nothing. Text that Bolo's own paste or a password manager marks as excluded from clipboard monitoring is not read or sent. Because the program cannot tell what is sensitive, anything else you copy while a phone is connected, including copied passwords from programs that do not mark them, is sent to the connected phone. Disconnect the phone or quit Bolo for PC if you do not want that.</p>
 <h3>PC presence record (Bolo presence service)</h3>
@@ -52,11 +52,13 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 <li>the Bolo for PC version, a random id created each time the program starts, the time sent, a time 150 seconds later after which the record is treated as offline, and a digital signature.</li>
 </ul>
 <p>The request also carries the version in its user-agent. We do not store the IP address that sent it. A phone can read the record only by presenting the lookup secret it received when it paired. We use the record only to let your paired phone connect, never for advertising, and we do not share or sell it.</p>
-<p><b>Retention and deletion.</b> There is one record per PC; each refresh overwrites the previous one, so no history is kept. A record is shown as online for 150 seconds after its last refresh. In this version the stored record (including the computer and user name above) is not yet deleted automatically after the PC goes offline; it stays until it is deleted. To have it deleted, email us at the address below with the computer name shown in your Bolo list and we will delete it. Quitting Bolo for PC stops all further sending. Deleting the folder <code>%APPDATA%\Bolo</code> removes the key, secret and downloaded cloudflared from your PC.</p>
+<p><b>Retention and deletion.</b> There is one record per PC; each refresh overwrites the previous one, so no history is kept. A record is shown as online for 150 seconds after its last refresh. A record that has not been refreshed for 30 days is deleted automatically (checked every 6 hours). To have it deleted sooner, email us at the address below with the computer name shown in your Bolo list and we will delete it. Quitting Bolo for PC stops all further sending. Deleting the folder <code>%APPDATA%\Bolo</code> removes the key, secret and downloaded cloudflared from your PC.</p>
 <h3>Local files</h3>
 <p>Bolo for PC keeps its settings (including the key and secret above and the names of paired phones) in <code>%APPDATA%\Bolo</code>, and a plain-text activity log in <code>%LOCALAPPDATA%\Bolo\bolo.log</code> that records connection events, the tunnel address, pairing PINs and the length (not the content) of text received. Nothing in these files is sent to us.</p>
 <h3>cloudflared download</h3>
-<p>On first run, Bolo for PC downloads the free <code>cloudflared</code> program (about 65 MB) from Cloudflare's official GitHub releases (<code>github.com/cloudflare/cloudflared/releases/latest</code>) over HTTPS and stores it in the Bolo for PC folder. At each start it checks that the program runs and reports a version of 2026.10.4 or newer, and downloads the current release again if it is older or does not run. In this version the downloaded file is not checked against a published checksum or signature beyond that run check and HTTPS.</p>
+<p>On first run, Bolo for PC downloads one pinned release of the free <code>cloudflared</code> program (version 2026.12.0, about 55 MB) from Cloudflare's official GitHub releases (<code>github.com/cloudflare/cloudflared/releases/download/2026.12.0/</code>) over HTTPS and stores it in the Bolo for PC folder. The program computes the file's SHA-256 and runs it only if it equals the value built into Bolo for PC; a file that does not match is deleted without being run. At each start it checks the installed copy against the same value and downloads the pinned release again if it differs. If the pinned download cannot be completed (for example no internet), an already-installed copy that runs is kept. We move to a newer cloudflared only by releasing a new Bolo for PC with a new pinned version and hash.</p>
+<h3>Connectivity checks</h3>
+<p>While the tunnel is up, Bolo for PC occasionally requests <code>www.cloudflare.com/cdn-cgi/trace</code> and its own tunnel address to check that the internet route works. Cloudflare sees these requests as it would any web request.</p>
 <h3>Updates</h3>
 <p>Bolo for PC checks <code>github.com/ashwarsadh/bolo-pc</code> for a newer version number. No personal data is sent other than what any web request carries.</p>
 <h3>What Bolo for PC does not do</h3>
