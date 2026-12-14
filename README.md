@@ -1,6 +1,6 @@
 # Bolo PC: voice typing for Windows from your phone
 
-**Use your Android phone as a wireless microphone for your PC. Speak into the phone, and the text appears at your PC cursor over Wi-Fi.** Dictation in up to 34 languages, including Hindi, with optional AI clean-up.
+**Use your Android phone as a wireless microphone for your PC. Speak into the phone, and the text appears at your PC cursor, over your Wi-Fi or over the internet.** Dictation in up to 34 languages, including Hindi, with optional AI clean-up.
 
 [![Download latest release](https://img.shields.io/github/v/release/ashwarsadh/bolo-pc?label=Download%20Bolo%20PC&logo=windows)](https://github.com/ashwarsadh/bolo-pc/releases/latest)
 [![Get it on Google Play](https://img.shields.io/badge/Google%20Play-Bolo%20AI-3DDC84?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.ashwar.bolo)
@@ -17,7 +17,7 @@ Bolo PC is the Windows companion to the **Bolo AI** Android app. The phone liste
 - **Two-way clipboard sync** between phone and PC.
 - **Offline option.** On-device dictation on the phone, with no cloud needed.
 - **Bring your own key.** Use your own OpenAI or Gemini key if you prefer. Bolo Cloud has a limited free trial.
-- **Automatic discovery.** The phone finds your PC on the same network; you confirm with a PIN.
+- **Automatic discovery.** The phone finds your PC on the same network; you confirm with a PIN. Away from that network, a paired phone can also reach the PC over the internet (see "Internet use and privacy" below).
 - **Clipboard preserved.** Your existing clipboard is saved and restored after each insert.
 - **Floating mic bubble** on Android to dictate into text fields on the phone itself.
 - **Tray app.** Runs quietly in the background.
@@ -35,9 +35,20 @@ Bolo PC is the Windows companion to the **Bolo AI** Android app. The phone liste
 4. In the Bolo app, open the **PC Mode** tab. Your PC appears in the list; tap it and confirm the PIN.
 5. Click into any text field on the PC, tap the mic on the phone and speak.
 
-**Requirements:** Windows 10 or 11, an Android phone with the Bolo app, and both on the same local network.
+**Requirements:** Windows 10 or 11, an Android phone with the Bolo app, and either the same local network or an internet connection on both.
 
 **About the Windows warning:** the PC app is not yet code-signed, so Windows SmartScreen may show a warning the first time you run it. Choose "More info", then "Run anyway", only if you downloaded it from this repository's releases.
+
+## Internet use and privacy
+
+Full policy: **https://ashwarsadh.github.io/bolo-pc/privacy/**. In short, Bolo PC does the following:
+
+- **Internet route (on by default, no switch in this version).** While running it starts a free **Cloudflare Quick Tunnel** (`cloudflared`) that gives your PC a public `*.trycloudflare.com` address, so a paired phone can connect from another network. Traffic goes through Cloudflare. Quit Bolo PC (tray, Exit) to close it.
+- **Pairing required.** A phone must pair with a PIN or QR code shown on your PC before it can type or receive clipboard text.
+- **Clipboard.** Only while a paired phone is connected, Bolo PC listens for Windows clipboard changes and sends copied text (last 10 items, kept in memory only) to the connected phones. Text marked by password managers as excluded from monitoring is skipped. Nothing is read when no phone is connected.
+- **Dictated text** goes from the phone to the PC and is typed at the cursor. It is not saved to disk or sent to Bolo servers by the PC app.
+- **Presence record.** To let a paired phone find the PC, it sends a signed record to the Bolo presence service (`bolo.kkfashionexports.com`) about every 45 seconds: a server id and public key (created on first run), a hash of a lookup secret shared only with paired phones, the tunnel address, the display name `COMPUTERNAME (windows-username)`, app version, a random per-start id, timestamps (record treated as offline after 150 s) and a signature. One record per PC, overwritten on each refresh. In this version it is not deleted automatically after the PC goes offline; to have it deleted, write to the contact address in the privacy policy.
+- **cloudflared download.** On first run (and when older than 2026.10.4) it downloads `cloudflared` from the official Cloudflare GitHub releases (latest) over HTTPS into `%APPDATA%\Bolo` and checks that it runs and reports the expected version. It is not verified against a published checksum in this version.
 
 ## Supported languages (34)
 
