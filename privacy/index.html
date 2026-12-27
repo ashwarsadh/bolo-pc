@@ -16,7 +16,7 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 <body>
 <main>
 <h1>Bolo – AI Voice Keyboard: Privacy Policy</h1>
-<p class="muted">Last updated: 25 December 2026 (Bolo for PC 7.4.29)</p>
+<p class="muted">Last updated: 27 December 2026 (Bolo for PC 7.4.30)</p>
 
 <h2>What Bolo does</h2>
 <p>Bolo records your voice only when you tap the mic, turns it into text and puts the text into the field you are typing in. You can transcribe offline on the phone, through Bolo Cloud (the default, no key needed), with your own OpenAI, Google Gemini or OpenRouter key, or on your own paired PC.</p>
@@ -24,19 +24,21 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 6px}
 <h2>What we collect when you use Bolo Cloud</h2>
 <ul>
 <li><strong>Voice recordings and the resulting text:</strong> sent over HTTPS to Bolo Cloud and passed to speech and language providers that work for us (OpenAI, OpenRouter including Mistral Voxtral, Google Gemini, and ChatGPT and Gemini accounts operated by Bolo) only to produce your text. Recordings are normally held in memory only for the request. A result may be cached for up to 10 minutes so that a retry does not count twice. When we troubleshoot a problem on a specific device, recordings and text from that device may be kept on the Bolo Cloud server for up to 72 hours and are then deleted from it. Older backup copies of some of these recordings and texts, made between October and December 2026, still exist in our private cloud-storage backup until we delete them; no new copies are being added.</li>
+<li><strong>Live words (app version 1.0.98 and later, being switched on in stages):</strong> while you speak, your voice is also streamed through Bolo's server to an outside AI service (OpenAI's ChatGPT, through an account operated by Bolo) so that the words appear as you talk, and that service may produce the final text too. Speech therefore goes to an outside AI service for both live and final text. If the live route is slow or unavailable, the recording is sent the normal way described above. The offline model on your phone does not send audio anywhere.</li>
 <li><strong>Device identifier:</strong> a one-way hashed identifier for your device and a random install id, used to give each device its free daily quota and to prevent abuse. A device record is deleted automatically after 180 days without use. We do not store your IP address.</li>
 <li><strong>Usage counts:</strong> seconds and number of dictations per day, and per-language counts without any identifier. Usage counts are deleted automatically after 90 days.</li>
 <li><strong>Diagnostics:</strong> timings, network type, error codes and app version, kept for 14 days, to keep Bolo fast and reliable. They never contain your dictated words.</li>
 <li><strong>Setup steps</strong> (from version 1.0.55): which setup steps were completed, with a random per-install id, kept for 14 days, to improve setup.</li>
 </ul>
 
-<h2>Bolo for PC (Windows companion, version 7.4.29)</h2>
+<h2>Bolo for PC (Windows companion, version 7.4.30)</h2>
 <p>Bolo for PC is a small Windows program that receives text from your paired phone and types it at your cursor. This section describes exactly what it does. It is separate from the Bolo Cloud data above, and Bolo Cloud never receives what the PC program receives or sends.</p>
 <h3>Two ways your phone reaches your PC</h3>
 <ul>
 <li><b>Same Wi-Fi (local).</b> The phone finds the PC on your network and connects directly to it. Nothing leaves your network on this route.</li>
-<li><b>Over the internet (Cloudflare Quick Tunnel).</b> Whenever Bolo for PC is running it automatically starts a free Cloudflare Quick Tunnel (the <code>cloudflared</code> program), which gives your PC a public address ending in <code>trycloudflare.com</code>, so a paired phone can reach it from another network. This is on by default and has no switch in this version. It stops when you quit Bolo for PC (tray icon, Exit), and you can also block Bolo for PC from the internet in Windows Firewall. Traffic on this route travels encrypted through Cloudflare's network and is subject to <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+<li><b>Over the internet (Cloudflare Quick Tunnel).</b> Whenever Bolo for PC is running it automatically starts a free Cloudflare Quick Tunnel (the <code>cloudflared</code> program), which gives your PC a public address ending in <code>trycloudflare.com</code>, so a paired phone can reach it from another network. This is on by default and has no switch in this version. It stops when you quit Bolo for PC (tray icon, Quit Bolo), and you can also block Bolo for PC from the internet in Windows Firewall. Traffic on this route travels encrypted through Cloudflare's network and is subject to <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
 </ul>
+<p><strong>Phones nearby (PC 7.4.30 and later, with a phone app that supports it):</strong> to pick a phone on the same Wi-Fi from the PC, the phone tells the PC its model name and the first name you gave it. This stays on your local network and is not sent to Bolo's servers.</p>
 <p>On either route, a phone must first pair with your PC using a PIN or QR code shown on your PC before it can send text or receive clipboard items. Someone who only knows the public address cannot type on your PC or read your clipboard without pairing.</p>
 <h3>Dictated text</h3>
 <p>Text you dictate on the phone is sent to your PC over the route above and typed into the window that has focus. The PC program does not save dictated text to disk, does not keep a history of it, and does not send it to Bolo servers. (The phone may send your voice to Bolo Cloud for transcription as described above; that is a separate step on the phone.) Bolo for PC types it with simulated key presses; it does not use the clipboard for this unless you turn on the optional clipboard paste mode in its settings (in that mode it briefly places the text on the clipboard, marked so clipboard managers skip it, and then restores what was there before). Versions 7.4.14 to 7.4.23 pasted through the clipboard by default.</p>
